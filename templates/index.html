@@ -4,12 +4,12 @@
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-        <meta name="description" content="" />
-        <meta name="author" content="" />
+        <meta name="description" content="Extract dominant RGB and HEX colors from a JPEG or PNG image using K-means clustering." />
+        <meta name="author" content="Amirreza Bahmani" />
         <title>Color Extractor</title>
-        <link rel="icon" type="image/x-icon" href="static/assets/favicon.ico" />
+        <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='assets/favicon.ico') }}" />
         <!-- Core theme CSS (includes Bootstrap)-->
-        <link href="static/css/styles.css" rel="stylesheet" />
+        <link href="{{ url_for('static', filename='css/styles.css') }}" rel="stylesheet" />
     </head>
     <body id="page-top">
         <!-- Navigation-->
@@ -25,7 +25,7 @@
         <header class="bg-primary bg-gradient text-white">
             <div class="container px-4 text-center">
                 <h1 class="fw-bolder">Welcome to Image Color Palette Generator</h1>
-                <p class="lead">Upload an image and instantly extract its color palette! Our tool analyzes the top 10 most dominant colors, providing HEX & RGB codes to get the perfect palette for your design projects.</p>
+                <p class="lead">Upload a JPEG or PNG image to extract up to ten dominant colors using K-means clustering. Results include RGB and HEX values.</p>
             </div>
         </header>
         <!-- About section-->
@@ -34,10 +34,12 @@
                 <div class="row gx-4 justify-content-center">
                     <div class="col-lg-8">
                         <h2>Get Started</h2>
+                        <p>JPEG or PNG · Up to 16 megapixels · Upload request limit: 8 MiB.</p>
+                        {% if error %}<div class="alert alert-danger" role="alert">{{ error }}</div>{% endif %}
                         <hr>
                         {% if img_url %}
                         <div class="text-center">
-                            <img src="{{ img_url }}" style="width: 600px; height: auto;">
+                            <img src="{{ img_url }}" class="img-fluid mb-4" alt="Preview of the uploaded image" width="600">
                             <table class="table table-striped">
                                   <thead>
                                     <tr>
@@ -49,7 +51,7 @@
                                   <tbody>
                                     {% for color in colors %}
                                         <tr>
-                                                  <td style="background : {{ color[1] }}"></td>
+                                                  <td style="background-color: {{ color[1] }}" aria-label="Color {{ color[1] }}"></td>
                                                   <td>{{ color[0] }}</td>
                                                   <td>{{ color[1] }}</td>
                                         </tr>
@@ -59,8 +61,7 @@
                         </div>
                         <hr>
                         {% endif %}
-                        {{ form.csrf_token }}
-                        {{ render_form(form, novalidate = True) }}
+                        {{ render_form(form, novalidate=True, enctype="multipart/form-data") }}
                     </div>
                 </div>
             </div>
@@ -72,6 +73,6 @@
         <!-- Bootstrap core JS-->
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
         <!-- Core theme JS-->
-        <script src="static/js/scripts.js"></script>
+        <script src="{{ url_for('static', filename='js/scripts.js') }}"></script>
     </body>
 </html>
